@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monsoon Shield – Weather any storm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--navy:#0e1a33;--ink:#eef1f7;--mute:rgba(238,241,247,.64);--gold:#d6b46a;--gold2:#f2dca0;--glass:rgba(16,24,44,.55);--line:rgba(214,180,106,.22);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+canvas{display:block;width:100%;height:100%}
+nav{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px}
+nav .pill{display:flex;align-items:center;gap:28px;padding:10px 12px 10px 24px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+nav b{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.01em;color:var(--gold2)}
+nav .links{display:flex;gap:22px}
+nav .links a{font-size:13px;color:var(--mute);transition:color .2s;min-height:44px;display:flex;align-items:center}
+nav .links a:hover{color:var(--ink)}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+.hero canvas{position:absolute;inset:0}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 30%,rgba(5,7,12,.55) 100%),linear-gradient(to bottom,rgba(5,7,12,.35),transparent 30%,transparent 62%,rgba(5,7,12,.85))}
+.hero .copy{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16vh 24px 0}
+.tag{padding:6px 16px;border-radius:999px;background:rgba(214,180,106,.12);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:12px;color:var(--gold2);margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.2rem,10vw,8rem);line-height:.95;letter-spacing:-.02em;text-shadow:0 8px 60px rgba(0,0,0,.6)}
+.sub{max-width:520px;margin-top:22px;font-size:clamp(15px,1.6vw,18px);color:var(--mute)}
+.btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.btn{min-height:48px;padding:0 28px;border-radius:12px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;cursor:pointer;border:0;font-family:var(--sans);transition:transform .25s,box-shadow .25s,background .25s}
+.btn.gold{background:linear-gradient(135deg,#f2dca0,#c9a24f);color:#1a1405;box-shadow:0 0 0 1px rgba(255,236,170,.5),0 10px 40px rgba(214,180,106,.4)}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,236,170,.7),0 16px 56px rgba(214,180,106,.6)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px)}
+.btn.ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.trust{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:0 20px calc(30px + env(safe-area-inset-bottom,0px));text-align:center}
+.trust p{font-size:12px;color:var(--mute);margin-bottom:14px}
+.trust div{display:flex;gap:clamp(20px,4vw,48px);justify-content:center;flex-wrap:wrap}
+.trust span{font-family:var(--serif);font-size:22px;font-weight:600;color:rgba(238,241,247,.55);transition:color .3s}
+.trust span:hover{color:var(--gold2)}
+section.s{padding:clamp(80px,12vw,150px) 20px;position:relative}
+.wrap{max-width:1120px;margin:0 auto}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.01em;max-width:14ch}
+.lead{color:var(--mute);max-width:52ch;margin-top:16px}
+.glass{background:linear-gradient(160deg,rgba(24,34,60,.7),rgba(10,15,28,.7));border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+#solve{background:radial-gradient(ellipse at 20% 0,rgba(30,50,100,.35),transparent 60%),var(--bg)}
+form{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;max-width:620px}
+input{flex:1;min-width:200px;min-height:52px;padding:0 20px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);color:var(--ink);font:500 16px var(--sans)}
+input::placeholder{color:rgba(238,241,247,.45)}
+input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(214,180,106,.25)}
+.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--mute);font:500 13px var(--sans);cursor:pointer;transition:.2s}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold2);background:rgba(214,180,106,.1)}
+#result{margin-top:44px;display:none}
+#result.on{display:block}
+.now{display:flex;align-items:center;gap:28px;padding:26px 30px;flex-wrap:wrap;margin-bottom:20px}
+.now .t{font-family:var(--serif);font-size:4.4rem;line-height:1;color:var(--gold2)}
+.now h3{font-family:var(--serif);font-size:1.9rem;font-weight:500}
+.now small{color:var(--mute);display:block}
+.stats{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--mute)}.stats b{display:block;font-size:18px;color:var(--ink);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.act{padding:26px;animation:rise .7s both cubic-bezier(.2,.8,.2,1)}
+.act:nth-child(2){animation-delay:.1s}.act:nth-child(3){animation-delay:.2s}.act:nth-child(4){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(214,180,106,.12);border:1px solid var(--line);margin-bottom:18px}
+.ic svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.act h4{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin-bottom:6px}
+.act p{font-size:14px;color:var(--mute)}
+.geo{margin-top:18px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:10px;min-height:22px}.geo.err{color:#fca5a5}.geo.ok{color:var(--gold2)}
+.spin{width:16px;height:16px;border:2px solid rgba(214,180,106,.3);border-top-color:var(--gold2);border-radius:50%;animation:sp .8s linear infinite;flex:none}@keyframes sp{to{transform:rotate(1turn)}}
+.badge{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--c);border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);vertical-align:middle}
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;padding:18px;margin-top:16px}
+.fc div{text-align:center;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:2px}
+.fc span{font-size:12px;color:var(--mute)}.fc b{font-family:var(--serif);font-size:1.7rem;color:var(--gold2);font-weight:600;line-height:1.1}.fc em{font-style:normal;font-size:13px;color:var(--mute)}.fc small{font-size:11px;color:#8fb6e8}
+.field{position:relative;flex:1;min-width:200px}.field input{width:100%}
+.sg{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:20;list-style:none;border-radius:14px;overflow:hidden;background:rgba(10,15,28,.97);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.sg li{padding:12px 16px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px}.sg li:hover{background:rgba(214,180,106,.12)}
+.note{margin-top:18px;font-size:12px;color:rgba(238,241,247,.45)}
+#plans{background:linear-gradient(var(--bg),#0a1224 50%,var(--bg))}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:52px;perspective:1000px}
+.plan{padding:32px 26px;transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s;position:relative;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.plan::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(242,220,160,.16),transparent 55%);opacity:0;transition:opacity .3s}
+.plan:hover{border-color:rgba(242,220,160,.55)}.plan:hover::after{opacity:1}
+.plan h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;margin:6px 0 8px}
+.plan p{font-size:14px;color:var(--mute)}
+.plan .go{margin-top:20px;font-size:13px;color:var(--gold2);font-weight:600}
+#live{padding:0}
+.stage{position:relative;height:min(92vh,780px);min-height:560px;overflow:hidden}
+.stage canvas{position:absolute;inset:0}
+.stage .shade{position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 18%,transparent 70%,var(--bg))}
+.panel{position:absolute;z-index:4;left:20px;right:20px;bottom:56px;max-width:1120px;margin:0 auto;padding:24px 28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.stage .top{position:absolute;z-index:4;top:clamp(70px,12vw,120px);left:20px;right:20px;max-width:1120px;margin:0 auto}
+footer{padding:70px 20px calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);text-align:center}
+footer b{font-family:var(--serif);font-size:2rem;color:var(--gold2);font-weight:600}
+footer p{color:var(--mute);font-size:13px;margin-top:8px}
+footer .l{display:flex;gap:26px;justify-content:center;margin:26px 0;flex-wrap:wrap}
+footer .l a{font-size:13px;color:var(--mute);min-height:44px;display:flex;align-items:center}footer .l a:hover{color:var(--ink)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:760px){nav .links a:nth-child(n+4){display:none}nav .pill{gap:16px}.stats{margin-left:0}.now .t{font-size:3.4rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="pill"><b>Monsoon Shield</b><div class="links"><a href="#solve">Instant plan</a><a href="#plans">Protection</a><a href="#live">Live scene</a><a href="#top-end">Contact</a></div></div></nav>
+
+<header class="hero" id="top">
+<canvas id="c1" aria-hidden="true"></canvas><div class="shade"></div>
+<div class="copy">
+<span class="tag">For those who never stop</span>
+<h1>Weather any storm</h1>
+<p class="sub">Instant protection. Real-time action plans for every weather challenge.</p>
+<div class="btns"><a class="btn gold" href="#solve" id="gs">Get Started</a><a class="btn ghost" href="#solve">See Instant Solutions</a></div>
+</div>
+<div class="trust"><p>Trusted by teams at</p><div><span>Northwind</span><span>Vantage</span><span>Kestrel</span><span>Meridian</span><span>Sonaris</span></div></div>
+</header>
+
+<section class="s" id="solve"><div class="wrap">
+<h2 class="rv">What do I do right now?</h2>
+<p class="lead rv">Search a real city or state, or use your location, to see live conditions and a plan you can act on in the next ten minutes.</p>
+<form id="f" class="rv" autocomplete="off"><div class="field"><input id="city" placeholder="Search a city or state" aria-label="City or state" role="combobox" aria-expanded="false" aria-controls="sg" autocomplete="off" required><ul id="sg" class="sg" role="listbox" hidden></ul></div><button class="btn gold" type="submit">Get my plan</button><button class="btn ghost" type="button" id="loc">Use my location</button></form>
+<div id="geo" class="geo" role="status" aria-live="polite"></div>
+<div id="result" aria-live="polite"></div>
+</div></section>
+
+<section class="s" id="plans"><div class="wrap">
+<h2 class="rv">Four ways we keep you covered</h2>
+<p class="lead rv">Pick a mode to watch the sky change in the live scene.</p>
+<div class="pgrid" id="pg"></div>
+</div></section>
+
+<section id="live">
+<div class="stage"><canvas id="c2" aria-label="Animated weather scene that changes with the selected condition" role="img"></canvas><div class="shade"></div>
+<div class="top"><h2 class="rv">The sky, live</h2></div>
+<div class="panel glass"><div><div id="lt" style="font-family:var(--serif);font-size:2rem;color:var(--gold2)">Clear night</div><small id="ld" style="color:var(--mute)">Select a condition</small></div>
+<div class="chips" id="lc" style="margin:0" role="group" aria-label="Scene condition"></div></div></div>
+</section>
+
+<footer id="top-end"><b>Monsoon Shield</b><p>Instant weather plans for people who can't wait out the storm.</p>
+<div class="l"><a href="#solve">Instant plan</a><a href="#plans">Protection</a><a href="#live">Live scene</a><a href="#top">Back to top</a></div>
+<p>© 2026 Monsoon Shield. Demo data is simulated. Always follow official weather warnings.</p></footer>
+
+<script>
+const IC={shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',car:'<path d="M4 16V12l2-5h12l2 5v4M4 16h16M7 19v-3M17 19v-3"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',light:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>'};
+const ic=n=>`<div class="ic"><svg viewBox="0 0 24 24">${IC[n]}</svg></div>`;
+const C={
+storm:{n:'Storm Shield',t:'Thunderstorm',d:'Lightning, gusts and driving rain.',p:'Stay indoors, stay unplugged, stay off the road.',a:[['home','Get inside now','Move into a solid building. Keep away from windows and stay clear of open ground and tall trees.'],['bolt','Unplug and power down','Switch off sensitive electronics and avoid wired appliances and showers until the storm passes.'],['car','Pause travel','If driving, pull over somewhere safe and wait. Never cross flooded roads.'],['clock','Wait 30 minutes','After the last thunder you hear, wait half an hour before going back outside.']],r:1,f:.35,l:1,w:.75,h:0,s:['#03050b','#101b36','#2b3858'],g:'#8aa0d8',tm:[24,87,38],wi:46},
+monsoon:{n:'Monsoon Mode',t:'Heavy monsoon rain',d:'Sustained downpour and flood risk.',p:'Move early, keep dry, avoid low ground.',a:[['car','Leave early or not at all','Roads flood fast. Delay non-essential trips and choose raised routes over underpasses.'],['drop','Move valuables up','Lift documents, electronics and bags off the floor. Charge your phone and power bank.'],['shield','Avoid standing water','Even shallow floodwater can hide open drains and live cables. Walk around it.'],['light','Prepare for outages','Keep a torch, water and essential medicines within reach.']],r:.8,f:.55,l:.12,w:.4,h:0,s:['#06101c','#12294a','#27456b'],g:'#6fa3d6',tm:[27,93,22],wi:28},
+heat:{n:'Heatwave Guard',t:'Extreme heat',d:'Dangerous temperatures and strong sun.',p:'Hydrate, shade, and shift work to the cool hours.',a:[['drop','Drink before you are thirsty','Sip water steadily through the day. Add oral rehydration salts if you are outdoors for long.'],['sun','Avoid 11am to 4pm','Move outdoor work, school activities and errands to early morning or evening.'],['home','Cool the body','Wear loose, light clothing, use wet cloths on neck and wrists, and rest in shade or AC.'],['eye','Watch for warning signs','Dizziness, confusion or no sweating needs urgent medical help. Check on older neighbours.']],r:0,f:.1,l:0,w:.15,h:1,s:['#2a150b','#8a4416','#e3a244'],g:'#ffc46b',tm:[43,24,14],wi:12},
+fog:{n:'Fog Alert',t:'Dense fog',d:'Visibility down to a few metres.',p:'Slow down, light up, leave extra room.',a:[['car','Slow right down','Cut your speed well below the limit and leave at least a four-second gap ahead.'],['light','Dipped lights only','Use low-beam and fog lights. High beams reflect back and reduce what you can see.'],['eye','Use road markings','Follow the left edge line and avoid overtaking. Stop fully at junctions and listen.'],['clock','Delay if you can','Fog often lifts by late morning. Waiting an hour can be the safest option.']],r:0,f:1,l:0,w:.1,h:0,s:['#0b1019','#2a3445','#5d6b80'],g:'#c5d0e0',tm:[11,96,6],wi:6},
+clear:{n:'Clear night',t:'Clear skies',d:'Calm and settled.',p:'',a:[['sun','Enjoy the calm','Conditions are settled. Keep a light layer handy as temperatures dip after dark.'],['shield','Stay alert to changes','Skies can shift quickly. Check back if clouds build or the wind rises.'],['drop','Keep water on hand','Hydration matters in any weather. Carry a bottle for longer trips.'],['light','Plan ahead','Use the calm to charge devices and restock emergency supplies.']],r:0,f:.15,l:0,w:.1,h:0,s:['#040711','#0e1a33','#26365a'],g:'#d6b46a',tm:[22,55,10],wi:10}};
+const hash=s=>[...s.toLowerCase().trim()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const KEYS=['storm','monsoon','heat','fog','clear'];
+const $=s=>document.querySelector(s);
+
+/* ---- Scene engine: pseudo-3D parallax mountains, perspective path, rain, fog, lightning ---- */
+function Scene(cv,opt={}){
+ const x=cv.getContext('2d');let W,H,D,mx=0,my=0,tx=0,ty=0,T=0,flash=0,drops=[],clouds=[],cur=null,tgt=C.clear;
+ const lerp=(a,b,k)=>a+(b-a)*k,hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mix=(a,b,k)=>`rgb(${hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],k))).join()})`;
+ const st={r:0,f:.15,l:0,w:.1,h:0,k:0};
+ function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0);clouds=Array.from({length:9},(_,i)=>({x:Math.random()*W,y:H*(.06+Math.random()*.28),s:.5+Math.random()*1.1,v:.1+Math.random()*.25}))}
+ function ridge(base,amp,fr,ph,par,col,top){x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=6){const u=(i+mx*par)/W;const y=base+Math.sin(u*fr+ph)*amp+Math.sin(u*fr*2.3+ph*1.7)*amp*.45+Math.sin(u*fr*5+ph)*amp*.12;x.lineTo(i,y)}x.lineTo(W,H);x.closePath();const g=x.createLinearGradient(0,base-amp,0,H);g.addColorStop(0,top);g.addColorStop(1,col);x.fillStyle=g;x.fill()}
+ function frame(t){T=t/1000;
+  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  const s=tgt;['r','f','l','w','h'].forEach(k=>st[k]=lerp(st[k],s[k],.03));
+  if(!cur)cur=s.s.slice();else cur=cur.map((c,i)=>mix(c,s.s[i],.04).match(/\d+/g).map(Number)&&mix(c,s.s[i],.04));
+  const sk=cur.map(c=>c.startsWith('#')?c:('#'+c.match(/\d+/g).map(v=>(+v).toString(16).padStart(2,'0')).join('')));cur=sk;
+  const hz=H*.62;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,sk[0]);g.addColorStop(.5,sk[1]);g.addColorStop(1,sk[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  /* sun / moon glow & rays */
+  const gx=W*.5-mx*.02,gy=hz-H*.12;const rg=x.createRadialGradient(gx,gy,0,gx,gy,W*.5);rg.addColorStop(0,s.g+(st.h>.5?'cc':'55'));rg.addColorStop(1,'transparent');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  x.save();x.globalCompositeOperation='lighter';for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.16+Math.sin(T*.3+i)*.03;x.beginPath();x.moveTo(gx,gy);x.lineTo(gx+Math.cos(a-.04)*H*1.2,gy+Math.sin(a-.04)*H*1.2);x.lineTo(gx+Math.cos(a+.04)*H*1.2,gy+Math.sin(a+.04)*H*1.2);x.fillStyle=`rgba(${hex(s.g).join()},${.05*(1-st.r*.7)})`;x.fill()}x.restore();
+  /* clouds */
+  clouds.forEach(c=>{c.x+=c.v*(1+st.w*3);if(c.x>W+260)c.x=-260;const cx=c.x-mx*.15,a=.16+st.r*.3+st.f*.12;for(let k=0;k<5;k++){const r=(70+k*20)*c.s;const q=x.createRadialGradient(cx+k*60*c.s,c.y+Math.sin(k)*12,0,cx+k*60*c.s,c.y,r);q.addColorStop(0,`rgba(${st.h>.5?'255,210,150':'170,185,215'},${a})`);q.addColorStop(1,'transparent');x.fillStyle=q;x.fillRect(cx+k*60*c.s-r,c.y-r,r*2,r*2)}});
+  /* far mountains + fog between layers */
+  const L=[[hz-H*.1,H*.12,3,0,.08,'#0b1426',sk[2]],[hz,H*.11,4,2,.2,'#0a1120',sk[1]],[hz+H*.07,H*.1,5,4,.45,'#070c18','#101a30'],[hz+H*.14,H*.09,3.4,1,.8,'#04070d','#0a1222']];
+  L.forEach((l,i)=>{ridge(l[0]-my*.05*(i+1),l[1],l[2],l[3],l[4]*mx*.5+T*(i?0:2),l[5],mix(l[6].startsWith('#')?l[6]:'#223','#0a1222',.35));
+   const fg=x.createLinearGradient(0,l[0],0,l[0]+H*.18);fg.addColorStop(0,'rgba(190,205,225,0)');fg.addColorStop(.5,`rgba(190,205,225,${.05+st.f*.28})`);fg.addColorStop(1,'rgba(190,205,225,0)');x.fillStyle=fg;x.fillRect(0,l[0]-H*.02,W,H*.22);
+   if(i===1){/* winding path in perspective, glowing gold */
+    const p=(w,a)=>{x.beginPath();const P=[];for(let n=0;n<=60;n++){const u=n/60,y=hz+H*.08+(H-hz)*Math.pow(u,1.7),cxp=W*.5+Math.sin(u*4.2-T*.15)*W*.16*u*u+(Math.sin(u*9)*8)*u-mx*.12*(1-u),wd=3+u*u*W*w;P.push([cxp,y,wd])}
+     x.moveTo(P[0][0]-P[0][2],P[0][1]);P.forEach(q=>x.lineTo(q[0]-q[2],q[1]));for(let n=P.length-1;n>=0;n--)x.lineTo(P[n][0]+P[n][2],P[n][1]);x.closePath();x.fillStyle=a;x.fill()};
+    p(.11,'rgba(214,180,106,.1)');p(.06,'rgba(242,220,160,.16)');
+    x.save();x.strokeStyle='rgba(255,230,160,.85)';x.lineWidth=1.6;x.shadowColor='#f2dca0';x.shadowBlur=18;x.setLineDash([2,12]);x.lineDashOffset=-T*30;x.beginPath();for(let n=0;n<=60;n++){const u=n/60,y=hz+H*.08+(H-hz)*Math.pow(u,1.7),cxp=W*.5+Math.sin(u*4.2-T*.15)*W*.16*u*u+(Math.sin(u*9)*8)*u-mx*.12*(1-u);n?x.lineTo(cxp,y):x.moveTo(cxp,y)}x.stroke();x.restore()}});
+  /* heat shimmer */
+  if(st.h>.05){const hg=x.createLinearGradient(0,hz-H*.15,0,H);hg.addColorStop(0,'transparent');hg.addColorStop(1,`rgba(255,150,40,${.22*st.h})`);x.fillStyle=hg;x.fillRect(0,0,W,H)}
+  /* low drifting fog */
+  for(let i=0;i<4;i++){const fx=((T*14*(i+1)*.4+i*W*.3)%(W*1.6))-W*.3,fy=hz+H*(.04+i*.07);const q=x.createRadialGradient(fx,fy,0,fx,fy,W*.45);q.addColorStop(0,`rgba(200,212,230,${.05+st.f*.2})`);q.addColorStop(1,'transparent');x.fillStyle=q;x.fillRect(0,fy-W*.3,W,W*.6)}
+  /* rain */
+  const want=Math.floor(st.r*(W<700?260:520));while(drops.length<want)drops.push({x:Math.random()*W,y:Math.random()*H,z:.4+Math.random()*.9});drops.length=Math.min(drops.length,Math.max(want,0));
+  x.lineCap='round';drops.forEach(d=>{const sp=(14+st.r*10)*d.z,sl=st.w*7*d.z;x.strokeStyle=`rgba(200,220,255,${.18+d.z*.3})`;x.lineWidth=d.z*1.1;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x+sl*1.2,d.y+sp*1.4);x.stroke();d.y+=sp;d.x+=sl;if(d.y>H){d.y=-20;d.x=Math.random()*W}if(d.x>W)d.x=0});
+  /* lightning */
+  if(st.l>.05&&Math.random()<.004*st.l)flash=1;
+  if(flash>0){x.fillStyle=`rgba(190,205,255,${flash*.35})`;x.fillRect(0,0,W,H);if(flash>.8){x.strokeStyle=`rgba(235,240,255,${flash})`;x.lineWidth=2;x.shadowColor='#aac';x.shadowBlur=24;x.beginPath();let bx=W*(.2+Math.random()*.6),by=0;x.moveTo(bx,by);while(by<hz){bx+=(Math.random()-.5)*60;by+=26+Math.random()*26;x.lineTo(bx,by)}x.stroke();x.shadowBlur=0}flash-=.045}
+  /* vignette */
+  const v=x.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.95);v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(3,5,10,.6)');x.fillStyle=v;x.fillRect(0,0,W,H);
+  requestAnimationFrame(frame)}
+ addEventListener('resize',size);size();
+ cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left-r.width/2)*.6;ty=(e.clientY-r.top-r.height/2)*.4});
+ requestAnimationFrame(frame);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){drops.length=0}
+ return{set:k=>{tgt=C[k]}};
+}
+const hero=Scene($('#c1')),live=Scene($('#c2'));
+hero.set('storm');
+
+/* ---- Instant solution ---- */
+function show(k,city,L){
+ const c=C[k],r=$('#result'),q=L&&L.aqi!=null?aq(L.aqi):null;
+ r.innerHTML=`<div class="glass now"><div class="t">${L?L.t:c.tm[0]}°C</div><div><h3>${c.t}${city?` in ${city.replace(/[<>&]/g,'')}`:''}</h3><small>${c.d}${L&&L.f!=null?` Feels like ${L.f}°C.`:''}</small></div><div class="stats"><div>Humidity<b>${L?L.h:c.tm[1]}%</b></div><div>Wind<b>${L?L.wi:c.wi} km/h</b></div>${q?`<div>Air quality<b>${L.aqi}<span class="badge" style="--c:${q[2]}">${q[1]}</span></b></div>`:`<div>Rain chance<b>${Math.round(c.r*100)}%</b></div>`}${L&&L.fc?`<div>Rain today<b>${L.fc[0].p}%</b></div>`:''}</div></div>
+ <div class="grid">${c.a.map(a=>`<article class="glass act">${ic(a[0])}<h4>${a[1]}</h4><p>${a[2]}</p></article>`).join('')}</div>
+ ${L&&L.fc?`<div class="glass fc" role="group" aria-label="5-day forecast">${L.fc.map(d=>`<div><span>${d.d}</span><b>${d.hi}°</b><em>${d.lo}°</em><small>${d.w} · ${d.p}%</small></div>`).join('')}</div>`:''}
+ ${L?'<p class="note">Live readings from Open-Meteo. Place name from BigDataCloud.</p>':'<p class="note">Showing simulated values. Allow location or search a city for live readings.</p>'}`;
+ r.classList.add('on');hero.set(k);live.set(k);setLive(k);
+ document.querySelectorAll('.chip[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+}
+/* ---- Live GPS + Open-Meteo ---- */
+const AQ=[[50,'Good','#4ade80'],[100,'Moderate','#facc15'],[150,'Unhealthy for sensitive groups','#fb923c'],[200,'Unhealthy','#f87171'],[300,'Very unhealthy','#c084fc'],[1e9,'Hazardous','#e11d48']];
+const aq=v=>AQ.find(a=>v<=a[0]);
+const kind=c=>{const w=c.weather_code;return w>=95?'storm':(w>=51&&w<=67)||(w>=80&&w<=82)?'monsoon':(w===45||w===48)?'fog':c.temperature_2m>=38?'heat':'clear'};
+const status=(h,c,spin)=>{const g=$('#geo');g.className='geo '+(c||'');g.innerHTML=(spin?'<span class="spin"></span>':'')+h};
+const J=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+async function load(lat,lon,name){
+ status('Reading the sky…','',1);
+ const [w,a,g]=await Promise.allSettled([
+  J(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=auto`),
+  J(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5`),
+  name?Promise.resolve(0):J(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`)]);
+ if(w.status!=='fulfilled'||!w.value.current){status('Couldn’t reach the weather service. Check your connection and retry, or enter a city below.','err');return false}
+ const c=w.value.current,ac=a.status==='fulfilled'&&a.value.current?a.value.current:null,gv=g.status==='fulfilled'&&g.value?g.value:{};
+ const city=name||[gv.city||gv.locality,gv.principalSubdivision].filter(Boolean).join(', ')||'your location';
+ const dy=w.value.daily,WL=n=>n===0?'Clear':n<=3?'Cloudy':n<=48?'Fog':n<=67?'Rain':n<=77?'Snow':n<=82?'Showers':'Storm';
+ const fc=dy&&dy.time?dy.time.map((t,i)=>({d:i?new Date(t+'T12:00').toLocaleDateString(undefined,{weekday:'short'}):'Today',hi:Math.round(dy.temperature_2m_max[i]),lo:Math.round(dy.temperature_2m_min[i]),p:dy.precipitation_probability_max[i]??0,w:WL(dy.weather_code[i])})):null;
+ show(kind(c),city,{f:Math.round(c.apparent_temperature),fc,t:Math.round(c.temperature_2m),h:Math.round(c.relative_humidity_2m),wi:Math.round(c.wind_speed_10m),aqi:ac&&ac.us_aqi!=null?Math.round(ac.us_aqi):null});
+ status(`Live data for ${city.replace(/[<>&]/g,'')}`,'ok');return true}
+function locate(){
+ if(!navigator.geolocation){status('This browser can’t share location. Enter a city below.','err');return}
+ status('Finding your location…','',1);
+ navigator.geolocation.getCurrentPosition(p=>load(p.coords.latitude,p.coords.longitude),
+  e=>status(e.code===1?'Location access is blocked. Allow it in your browser’s site settings, or enter a city below.':'Couldn’t detect your location. Enter a city below.','err'),
+  {enableHighAccuracy:true,timeout:15000,maximumAge:300000})}
+$('#loc').onclick=locate;
+$('#gs').addEventListener('click',locate);
+const esc=t=>String(t).replace(/[<>&"]/g,''),sg=$('#sg'),place=q=>[q.name,q.admin1&&q.admin1!==q.name?q.admin1:'',q.country].filter(Boolean).join(', ');
+let res=[],tm;
+const find=async v=>(await J(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v)}&count=6&language=en&format=json`)).results||[];
+const sugg=l=>{res=l;sg.innerHTML=l.map((q,i)=>`<li role="option" data-i="${i}">${esc(place(q))}</li>`).join('');sg.hidden=!l.length;$('#city').setAttribute('aria-expanded',!!l.length)};
+async function pick(q){sugg([]);$('#city').value=place(q);if(await load(q.latitude,q.longitude,place(q)))$('#result').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('#city').addEventListener('input',e=>{clearTimeout(tm);const v=e.target.value.trim();if(v.length<2){sugg([]);return}tm=setTimeout(async()=>{try{sugg(await find(v))}catch(_){sugg([])}},250)});
+sg.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li)pick(res[li.dataset.i])});
+document.addEventListener('click',e=>{if(!e.target.closest('.field'))sugg([])});
+$('#f').addEventListener('submit',async e=>{e.preventDefault();const v=$('#city').value.trim();status('Searching…','',1);
+ try{const l=await find(v);if(!l.length){$('#result').classList.remove('on');status(`No city or state named “${esc(v)}” found. Check the spelling and try again.`,'err');return}pick(l[0])}
+ catch(_){status('Couldn’t search right now. Check your connection, or use your location.','err')}});
+
+
+/* ---- Plans ---- */
+const PK=['storm','heat','monsoon','fog'],ICN={storm:'bolt',heat:'sun',monsoon:'drop',fog:'eye'};
+$('#pg').innerHTML=PK.map(k=>`<button class="glass plan rv" data-k="${k}">${ic(ICN[k])}<h3>${C[k].n}</h3><p>${C[k].p}</p><div class="go">See it in the scene</div></button>`).join('');
+document.querySelectorAll('.plan').forEach(p=>{
+ p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),u=(e.clientX-r.left)/r.width-.5,v=(e.clientY-r.top)/r.height-.5;p.style.transform=`rotateY(${u*10}deg) rotateX(${-v*10}deg) translateZ(8px)`;p.style.setProperty('--mx',(u+.5)*100+'%');p.style.setProperty('--my',(v+.5)*100+'%')});
+ p.addEventListener('pointerleave',()=>p.style.transform='');
+ p.onclick=()=>{setLive(p.dataset.k);$('#live').scrollIntoView({behavior:'smooth'})}});
+
+/* ---- Live scene ---- */
+$('#lc').innerHTML=['clear',...KEYS.slice(0,4)].map(k=>`<button class="chip" data-s="${k}" aria-pressed="${k==='clear'}">${k==='clear'?'Clear':C[k].n.split(' ')[0]}</button>`).join('');
+function setLive(k){live.set(k);$('#lt').textContent=C[k].t==='Clear skies'?'Clear night':C[k].t;$('#ld').textContent=C[k].d;document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k))}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>setLive(b.dataset.s));
+live.set('clear');
+
+locate();
+/* ---- Reveal ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
